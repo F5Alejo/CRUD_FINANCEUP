@@ -56,6 +56,18 @@ func init() {
 			),
 		),
 
+		beego.NSNamespace("/permiso",
+			beego.NSInclude(
+				&controllers.PermisoController{},
+			),
+		),
+
+		beego.NSNamespace("/rol_permiso",
+			beego.NSInclude(
+				&controllers.RolPermisoController{},
+			),
+		),
+
 		beego.NSNamespace("/tipo_documento",
 			beego.NSInclude(
 				&controllers.TipoDocumentoController{},
