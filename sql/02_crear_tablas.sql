@@ -106,6 +106,7 @@ CREATE TABLE "auth"."usuario" (
     "acepta_terminos"     BOOLEAN      NOT NULL DEFAULT false, -- AJUSTE CLIENTE: casilla de terminos del registro
     "fecha_aceptacion_terminos" TIMESTAMP,                    -- AJUSTE CLIENTE
     "version_politica"    VARCHAR(10),                        -- version de la politica de datos que acepto
+    "email_verificado"    BOOLEAN      NOT NULL DEFAULT true,  -- false hasta escribir el codigo del registro
     "estado"              VARCHAR(20)  NOT NULL DEFAULT 'activo'
                               CHECK (estado IN ('activo','inactivo','suspendido')),
     "fecha_registro"      TIMESTAMP    DEFAULT CURRENT_TIMESTAMP,
@@ -202,14 +203,14 @@ CREATE TRIGGER trg_cuenta_social_mod
     FOR EACH ROW EXECUTE FUNCTION fn_update_fecha_modificacion();
 
 -- auth.codigo_verificacion                                  -- NUEVA (CLIENTE)
--- Codigo de 6 digitos del paso "Verifica tu identidad" (2FA) y del flujo
--- "Recuperar contrasena" (por correo o SMS). Se guarda solo el hash del codigo.
+-- Codigo de 6 digitos del paso "Verifica tu identidad" (2FA), de confirmar el
+-- correo al registrarse, de cambiar la contrasena y de "Recuperar contrasena". Se guarda solo el hash del codigo.
 CREATE TABLE "auth"."codigo_verificacion" (
     "id_codigo"           SERIAL PRIMARY KEY,
     "id_usuario"          INT          NOT NULL
                               REFERENCES "auth"."usuario"("id_usuario") ON DELETE RESTRICT,
     "proposito"           VARCHAR(30)  NOT NULL
-                              CHECK (proposito IN ('login_2fa','recuperar_contrasena')),
+                              CHECK (proposito IN ('login_2fa','recuperar_contrasena','verificar_registro','cambiar_contrasena')),
     "canal"               VARCHAR(10)  NOT NULL DEFAULT 'email'
                               CHECK (canal IN ('email','sms')),
     "codigo_hash"         VARCHAR(255) NOT NULL,

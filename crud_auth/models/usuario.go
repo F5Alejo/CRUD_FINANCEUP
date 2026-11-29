@@ -24,6 +24,7 @@ type Usuario struct {
 	AceptaTerminos          bool           `orm:"column(acepta_terminos)"`
 	FechaAceptacionTerminos time.Time      `orm:"column(fecha_aceptacion_terminos);type(timestamp without time zone);null"`
 	VersionPolitica         string         `orm:"column(version_politica);null"` // version de la politica de datos aceptada
+	EmailVerificado         bool           `orm:"column(email_verificado)"`      // false hasta confirmar el codigo del registro
 	Estado                  string         `orm:"column(estado)"`
 	FechaRegistro           time.Time      `orm:"column(fecha_registro);type(timestamp without time zone);null;auto_now_add"`
 	FechaUltimaSesion       time.Time      `orm:"column(fecha_ultima_sesion);type(timestamp without time zone);null"`
