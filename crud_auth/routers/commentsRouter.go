@@ -232,6 +232,96 @@ func init() {
             Filters: nil,
             Params: nil})
 
+    beego.GlobalControllerRouter["crud_auth/controllers:PermisoController"] = append(beego.GlobalControllerRouter["crud_auth/controllers:PermisoController"],
+        beego.ControllerComments{
+            Method: "Post",
+            Router: `/`,
+            AllowHTTPMethods: []string{"post"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_auth/controllers:PermisoController"] = append(beego.GlobalControllerRouter["crud_auth/controllers:PermisoController"],
+        beego.ControllerComments{
+            Method: "GetAll",
+            Router: `/`,
+            AllowHTTPMethods: []string{"get"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_auth/controllers:PermisoController"] = append(beego.GlobalControllerRouter["crud_auth/controllers:PermisoController"],
+        beego.ControllerComments{
+            Method: "GetOne",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"get"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_auth/controllers:PermisoController"] = append(beego.GlobalControllerRouter["crud_auth/controllers:PermisoController"],
+        beego.ControllerComments{
+            Method: "Put",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"put"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_auth/controllers:PermisoController"] = append(beego.GlobalControllerRouter["crud_auth/controllers:PermisoController"],
+        beego.ControllerComments{
+            Method: "Delete",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"delete"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_auth/controllers:RolPermisoController"] = append(beego.GlobalControllerRouter["crud_auth/controllers:RolPermisoController"],
+        beego.ControllerComments{
+            Method: "Post",
+            Router: `/`,
+            AllowHTTPMethods: []string{"post"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_auth/controllers:RolPermisoController"] = append(beego.GlobalControllerRouter["crud_auth/controllers:RolPermisoController"],
+        beego.ControllerComments{
+            Method: "GetAll",
+            Router: `/`,
+            AllowHTTPMethods: []string{"get"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_auth/controllers:RolPermisoController"] = append(beego.GlobalControllerRouter["crud_auth/controllers:RolPermisoController"],
+        beego.ControllerComments{
+            Method: "GetOne",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"get"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_auth/controllers:RolPermisoController"] = append(beego.GlobalControllerRouter["crud_auth/controllers:RolPermisoController"],
+        beego.ControllerComments{
+            Method: "Put",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"put"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_auth/controllers:RolPermisoController"] = append(beego.GlobalControllerRouter["crud_auth/controllers:RolPermisoController"],
+        beego.ControllerComments{
+            Method: "Delete",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"delete"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
     beego.GlobalControllerRouter["crud_auth/controllers:TipoDocumentoController"] = append(beego.GlobalControllerRouter["crud_auth/controllers:TipoDocumentoController"],
         beego.ControllerComments{
             Method: "Post",
