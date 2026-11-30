@@ -36,7 +36,7 @@ INSERT INTO "auth"."tipo_documento" ("nombre", "codigo", "activo") VALUES
 INSERT INTO "auth"."usuario"
     ("tipo_documento", "nombre", "apellido", "email", "telefono", "cedula", "ciudad", "direccion", "fecha_nacimiento", "estado", "activo")
 VALUES
-(1, 'harold',  'arciniegas', 'harold.arciniegas@email.com', '3001234567', '1234567890', 'Bogota',       'Calle 10 # 5-20',   '1998-03-14', 'activo', true),
+(1, 'Administrador', 'FinanceUp', 'financeup.F4@gmail.com', '3001234567', '1234567890', 'Bogota',       'Calle 10 # 5-20',   '1998-03-14', 'activo', true),
 (1, 'fabio',   'zorro',      'fabio.zorro@email.com',       '3109876543', '9876543210', 'Medellin',     'Carrera 45 # 30-12', '1999-07-22', 'activo', true),
 (2, 'johan',   'barreto',    'johan.barreto@email.com',     '3201234567', '5555555555', 'Cali',         'Avenida 6 # 15-40',  '2000-11-05', 'activo', true),
 (1, 'sharith', 'bermudez',   'sharith.bermudez@email.com',  '3051234567', '4444444444', 'Cartagena',    'Calle 30 # 8-15',    '2001-01-30', 'activo', true),
