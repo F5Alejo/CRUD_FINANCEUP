@@ -16,14 +16,14 @@ type ProductoCrediticio struct {
 	Slug              string    `orm:"column(slug);null"`
 	NombreProducto    string    `orm:"column(nombre_producto)"`
 	Familia           string    `orm:"column(familia);null"`
-	Beneficio         string    `orm:"column(beneficio);null"`
+	Beneficio         *string   `orm:"column(beneficio);null"`
 	Descripcion       string    `orm:"column(descripcion);null"`
 	Promesa           string    `orm:"column(promesa);null"`
 	Vigencia          string    `orm:"column(vigencia);null"`
 	MontoMinimo       float64   `orm:"column(monto_minimo);null"`
 	MontoMaximo       float64   `orm:"column(monto_maximo);null"`
-	TasaMinima        float64   `orm:"column(tasa_minima);null"`
-	TasaMaxima        float64   `orm:"column(tasa_maxima);null"`
+	TasaMinima        *float64  `orm:"column(tasa_minima);null"`
+	TasaMaxima        *float64  `orm:"column(tasa_maxima);null"`
 	PlazoMinimo       int       `orm:"column(plazo_minimo);null"`
 	PlazoMaximo       int       `orm:"column(plazo_maximo);null"`
 	Requisitos        string    `orm:"column(requisitos);null"`
