@@ -67,6 +67,24 @@ func init() {
 				&controllers.ContenidoController{},
 			),
 		),
+
+		beego.NSNamespace("/quiz_pregunta",
+			beego.NSInclude(
+				&controllers.QuizPreguntaController{},
+			),
+		),
+
+		beego.NSNamespace("/quiz_opcion",
+			beego.NSInclude(
+				&controllers.QuizOpcionController{},
+			),
+		),
+
+		beego.NSNamespace("/texto_pagina",
+			beego.NSInclude(
+				&controllers.TextoPaginaController{},
+			),
+		),
 	)
 	beego.AddNamespace(ns)
 }
