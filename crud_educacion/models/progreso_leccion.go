@@ -135,6 +135,9 @@ func UpdateProgresoLeccionById(m *ProgresoLeccion) (err error) {
 	// ascertain id exists in the database
 	if err = o.Read(&v); err == nil {
 		ConservarFechas(m, &v)
+		if !m.Completado {
+			m.FechaCompletado = time.Time{}
+		}
 		var num int64
 		if num, err = o.Update(m); err == nil {
 			fmt.Println("Number of records updated in database:", num)

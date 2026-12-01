@@ -74,6 +74,12 @@ func init() {
 			),
 		),
 
+		beego.NSNamespace("/texto_pagina",
+			beego.NSInclude(
+				&controllers.TextoPaginaController{},
+			),
+		),
+
 		beego.NSNamespace("/transaccion_comision",
 			beego.NSInclude(
 				&controllers.TransaccionComisionController{},
