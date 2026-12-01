@@ -161,3 +161,68 @@ func DeleteLeccion(id int) (err error) {
 	}
 	return
 }
+
+// Guarda el texto y su lección juntos para que un fallo no deje contenido suelto.
+func GuardarLeccionConCuerpo(leccion *Leccion, cuerpo string) error {
+	tx, err := orm.NewOrm().Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if leccion.Id != 0 {
+		anterior := Leccion{Id: leccion.Id}
+		if err := tx.ReadForUpdate(&anterior); err != nil {
+			return err
+		}
+		leccion.IdContenido = anterior.IdContenido
+		ConservarFechas(leccion, &anterior)
+	}
+	if err := guardarTextoLectura(tx, leccion, cuerpo); err != nil {
+		return err
+	}
+	if leccion.Id == 0 {
+		_, err = tx.Insert(leccion)
+	} else {
+		_, err = tx.Update(leccion)
+	}
+	if err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
+func guardarTextoLectura(tx orm.TxOrmer, leccion *Leccion, cuerpo string) error {
+	contenido := leccion.IdContenido
+	if contenido != nil {
+		if err := tx.ReadForUpdate(contenido); err != nil {
+			return err
+		}
+		quitarVideoAnterior := leccion.UrlVideo == "" && contenido.UrlVideo != ""
+		if contenido.Descripcion == cuerpo && !quitarVideoAnterior {
+			return nil
+		}
+		// Algunas clases de la semilla comparten una lectura. Solo se edita en su sitio si es propia.
+		referencias, err := tx.QueryTable(new(Leccion)).Filter("IdContenido", contenido.Id).Count()
+		if err != nil {
+			return err
+		}
+		if referencias == 1 {
+			contenido.Descripcion = cuerpo
+			if quitarVideoAnterior {
+				contenido.UrlVideo = ""
+			}
+			_, err = tx.Update(contenido, "Descripcion", "UrlVideo")
+			return err
+		}
+	}
+	leccion.IdContenido = nil
+	if cuerpo == "" {
+		return nil
+	}
+	nuevo := Contenido{Titulo: leccion.Titulo, Descripcion: cuerpo, Activo: true}
+	if _, err := tx.Insert(&nuevo); err != nil {
+		return err
+	}
+	leccion.IdContenido = &nuevo
+	return nil
+}

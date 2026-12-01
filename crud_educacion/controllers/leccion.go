@@ -32,11 +32,22 @@ func (c *LeccionController) URLMapping() {
 // @Failure 403 body is empty
 // @router / [post]
 func (c *LeccionController) Post() {
-	var v models.Leccion
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err == nil {
-		if _, err := models.AddLeccion(&v); err == nil {
+	var datos struct {
+		models.Leccion
+		Cuerpo *string
+	}
+
+	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &datos); err == nil {
+		var err error
+		if datos.Cuerpo != nil {
+			datos.Id = 0
+			err = models.GuardarLeccionConCuerpo(&datos.Leccion, *datos.Cuerpo)
+		} else {
+			_, err = models.AddLeccion(&datos.Leccion)
+		}
+		if err == nil {
 			c.Ctx.Output.SetStatus(201)
-			c.Data["json"] = v
+			c.Data["json"] = datos.Leccion
 		} else {
 			c.Data["json"] = err.Error()
 		}
@@ -139,9 +150,24 @@ func (c *LeccionController) GetAll() {
 func (c *LeccionController) Put() {
 	idStr := c.Ctx.Input.Param(":id")
 	id, _ := strconv.Atoi(idStr)
-	v := models.Leccion{Id: id}
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err == nil {
-		if err := models.UpdateLeccionById(&v); err == nil {
+	var datos struct {
+		models.Leccion
+		Cuerpo *string
+	}
+	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &datos); err == nil {
+		datos.Id = id
+		if id <= 0 {
+			c.Data["json"] = "El identificador debe ser positivo"
+			c.ServeJSON()
+			return
+		}
+		var err error
+		if datos.Cuerpo != nil {
+			err = models.GuardarLeccionConCuerpo(&datos.Leccion, *datos.Cuerpo)
+		} else {
+			err = models.UpdateLeccionById(&datos.Leccion)
+		}
+		if err == nil {
 			c.Data["json"] = "OK"
 		} else {
 			c.Data["json"] = err.Error()
