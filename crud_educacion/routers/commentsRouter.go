@@ -412,4 +412,139 @@ func init() {
             Filters: nil,
             Params: nil})
 
+    beego.GlobalControllerRouter["crud_educacion/controllers:QuizPreguntaController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:QuizPreguntaController"],
+        beego.ControllerComments{
+            Method: "Post",
+            Router: `/`,
+            AllowHTTPMethods: []string{"post"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_educacion/controllers:QuizPreguntaController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:QuizPreguntaController"],
+        beego.ControllerComments{
+            Method: "GetAll",
+            Router: `/`,
+            AllowHTTPMethods: []string{"get"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_educacion/controllers:QuizPreguntaController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:QuizPreguntaController"],
+        beego.ControllerComments{
+            Method: "GetOne",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"get"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_educacion/controllers:QuizPreguntaController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:QuizPreguntaController"],
+        beego.ControllerComments{
+            Method: "Put",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"put"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_educacion/controllers:QuizPreguntaController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:QuizPreguntaController"],
+        beego.ControllerComments{
+            Method: "Delete",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"delete"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_educacion/controllers:QuizOpcionController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:QuizOpcionController"],
+        beego.ControllerComments{
+            Method: "Post",
+            Router: `/`,
+            AllowHTTPMethods: []string{"post"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_educacion/controllers:QuizOpcionController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:QuizOpcionController"],
+        beego.ControllerComments{
+            Method: "GetAll",
+            Router: `/`,
+            AllowHTTPMethods: []string{"get"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_educacion/controllers:QuizOpcionController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:QuizOpcionController"],
+        beego.ControllerComments{
+            Method: "GetOne",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"get"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_educacion/controllers:QuizOpcionController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:QuizOpcionController"],
+        beego.ControllerComments{
+            Method: "Put",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"put"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_educacion/controllers:QuizOpcionController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:QuizOpcionController"],
+        beego.ControllerComments{
+            Method: "Delete",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"delete"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_educacion/controllers:TextoPaginaController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:TextoPaginaController"],
+        beego.ControllerComments{
+            Method: "Post",
+            Router: `/`,
+            AllowHTTPMethods: []string{"post"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_educacion/controllers:TextoPaginaController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:TextoPaginaController"],
+        beego.ControllerComments{
+            Method: "GetAll",
+            Router: `/`,
+            AllowHTTPMethods: []string{"get"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_educacion/controllers:TextoPaginaController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:TextoPaginaController"],
+        beego.ControllerComments{
+            Method: "GetOne",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"get"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_educacion/controllers:TextoPaginaController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:TextoPaginaController"],
+        beego.ControllerComments{
+            Method: "Put",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"put"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
+    beego.GlobalControllerRouter["crud_educacion/controllers:TextoPaginaController"] = append(beego.GlobalControllerRouter["crud_educacion/controllers:TextoPaginaController"],
+        beego.ControllerComments{
+            Method: "Delete",
+            Router: `/:id`,
+            AllowHTTPMethods: []string{"delete"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
 }

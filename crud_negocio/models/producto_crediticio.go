@@ -34,6 +34,7 @@ type ProductoCrediticio struct {
 	Destacada         bool      `orm:"column(destacada)"`
 	CtaPrimaria       string    `orm:"column(cta_primaria);null"`
 	CtaSecundaria     string    `orm:"column(cta_secundaria);null"`
+	UrlImagen         string    `orm:"column(url_imagen);null"`
 	Activo            bool      `orm:"column(activo)"`
 	FechaCreacion     time.Time `orm:"column(fecha_creacion);type(timestamp without time zone);auto_now_add"`
 	FechaModificacion time.Time `orm:"column(fecha_modificacion);type(timestamp without time zone);auto_now"`
