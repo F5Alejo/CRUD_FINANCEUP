@@ -132,7 +132,8 @@ func UpdateTextoPaginaById(m *TextoPagina) (err error) {
 	if err = o.Read(&v); err == nil {
 		ConservarFechas(m, &v)
 		var num int64
-		if num, err = o.Update(m); err == nil {
+		// Desde el panel solo se cambia el texto; la clave y la descripcion quedan fijas
+		if num, err = o.Update(m, "Valor", "FechaModificacion"); err == nil {
 			fmt.Println("Number of records updated in database:", num)
 		}
 	}
