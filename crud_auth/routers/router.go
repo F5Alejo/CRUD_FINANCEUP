@@ -38,6 +38,12 @@ func init() {
 			),
 		),
 
+		beego.NSNamespace("/registro_pendiente",
+			beego.NSInclude(
+				&controllers.RegistroPendienteController{},
+			),
+		),
+
 		beego.NSNamespace("/credencial",
 			beego.NSInclude(
 				&controllers.CredencialController{},
