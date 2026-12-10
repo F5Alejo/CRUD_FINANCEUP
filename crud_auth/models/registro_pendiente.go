@@ -19,6 +19,9 @@ type RegistroPendiente struct {
 	Apellido          string    `orm:"column(apellido)"`
 	FechaNacimiento   time.Time `orm:"column(fecha_nacimiento);type(date);null"`
 	VersionPolitica   string    `orm:"column(version_politica);null"`
+	Telefono          string    `orm:"column(telefono);null"`
+	Ciudad            string    `orm:"column(ciudad);null"`
+	Direccion         string    `orm:"column(direccion);null"`
 	ContrasenaHash    string    `orm:"column(contrasena_hash)"`
 	CodigoHash        string    `orm:"column(codigo_hash)"`
 	FechaExpiracion   time.Time `orm:"column(fecha_expiracion);type(timestamp without time zone)"`
