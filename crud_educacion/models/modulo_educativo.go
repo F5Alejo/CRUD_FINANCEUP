@@ -17,7 +17,7 @@ type ModuloEducativo struct {
 	Slug              string      `orm:"column(slug);null"`
 	Titulo            string      `orm:"column(titulo)"`
 	Descripcion       string      `orm:"column(descripcion);null"`
-	Contenido         string      `orm:"column(contenido);null"`
+	Contenido         *string     `orm:"column(contenido);null"`
 	Nivel             string      `orm:"column(nivel)"`
 	Categoria         string      `orm:"column(categoria);null"`
 	Formato           string      `orm:"column(formato)"`

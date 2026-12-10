@@ -26,7 +26,7 @@ type ProductoCrediticio struct {
 	TasaMaxima        *float64  `orm:"column(tasa_maxima);null"`
 	PlazoMinimo       int       `orm:"column(plazo_minimo);null"`
 	PlazoMaximo       int       `orm:"column(plazo_maximo);null"`
-	Requisitos        string    `orm:"column(requisitos);null"`
+	Requisitos        *string   `orm:"column(requisitos);null"`
 	TiempoAprobacion  string    `orm:"column(tiempo_aprobacion);null"`
 	Calificacion      float64   `orm:"column(calificacion);null"`
 	Usuarios          int       `orm:"column(usuarios)"`
