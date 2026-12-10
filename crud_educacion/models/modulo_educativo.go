@@ -24,6 +24,7 @@ type ModuloEducativo struct {
 	Duracion          string      `orm:"column(duracion);null"`
 	ResumenLecciones  string      `orm:"column(resumen_lecciones);null"`
 	OtorgaCertificado bool        `orm:"column(otorga_certificado)"`
+	NotaMinima        int         `orm:"column(nota_minima)"`
 	Estudiantes       int         `orm:"column(estudiantes)"`
 	Calificacion      float64     `orm:"column(calificacion);null"`
 	UrlThumbnail      string      `orm:"column(url_thumbnail);null"`
