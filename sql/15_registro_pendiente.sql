@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS "auth"."registro_pendiente" (
     "nombre"              VARCHAR(100) NOT NULL,
     "apellido"            VARCHAR(100) NOT NULL,
     "fecha_nacimiento"    DATE,
-    "version_politica"    VARCHAR(10),                        -- politica de datos que acepto al registrarse
+    "version_politica"    VARCHAR(10),       -- politica de datos que acepto al registrarse
     "contrasena_hash"     VARCHAR(255) NOT NULL,              -- la clave YA cifrada (bcrypt), nunca en texto
     "codigo_hash"         VARCHAR(255) NOT NULL,              -- el codigo de 6 numeros cifrado
     "fecha_expiracion"    TIMESTAMP    NOT NULL,              -- el codigo vence a los 10 minutos
@@ -22,6 +22,11 @@ CREATE TABLE IF NOT EXISTS "auth"."registro_pendiente" (
     "fecha_creacion"      TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "fecha_modificacion"  TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Datos de contacto que tambien pide el registro (opcionales)
+ALTER TABLE "auth"."registro_pendiente" ADD COLUMN IF NOT EXISTS "telefono"  VARCHAR(20);
+ALTER TABLE "auth"."registro_pendiente" ADD COLUMN IF NOT EXISTS "ciudad"    VARCHAR(100);
+ALTER TABLE "auth"."registro_pendiente" ADD COLUMN IF NOT EXISTS "direccion" VARCHAR(200);
 
 DROP TRIGGER IF EXISTS trg_registro_pendiente_mod ON "auth"."registro_pendiente";
 CREATE TRIGGER trg_registro_pendiente_mod

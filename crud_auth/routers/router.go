@@ -44,6 +44,13 @@ func init() {
 			),
 		),
 
+		// Versiones de la politica de datos (sql/17_versiones_politica.sql)
+		beego.NSNamespace("/version_politica",
+			beego.NSInclude(
+				&controllers.VersionPoliticaController{},
+			),
+		),
+
 		beego.NSNamespace("/credencial",
 			beego.NSInclude(
 				&controllers.CredencialController{},
