@@ -14,6 +14,7 @@ type QuizPregunta struct {
 	Id                int       `orm:"column(id_pregunta);pk;auto"`
 	IdLeccion         *Leccion  `orm:"column(id_leccion);rel(fk)"`
 	Enunciado         string    `orm:"column(enunciado)"`
+	Explicacion       string    `orm:"column(explicacion)"`
 	Orden             int       `orm:"column(orden)"`
 	Activo            bool      `orm:"column(activo)"`
 	FechaCreacion     time.Time `orm:"column(fecha_creacion);type(timestamp without time zone);auto_now_add"`

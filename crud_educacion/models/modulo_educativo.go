@@ -17,13 +17,14 @@ type ModuloEducativo struct {
 	Slug              string      `orm:"column(slug);null"`
 	Titulo            string      `orm:"column(titulo)"`
 	Descripcion       string      `orm:"column(descripcion);null"`
-	Contenido         string      `orm:"column(contenido);null"`
+	Contenido         *string     `orm:"column(contenido);null"`
 	Nivel             string      `orm:"column(nivel)"`
 	Categoria         string      `orm:"column(categoria);null"`
 	Formato           string      `orm:"column(formato)"`
 	Duracion          string      `orm:"column(duracion);null"`
 	ResumenLecciones  string      `orm:"column(resumen_lecciones);null"`
 	OtorgaCertificado bool        `orm:"column(otorga_certificado)"`
+	NotaMinima        int         `orm:"column(nota_minima)"`
 	Estudiantes       int         `orm:"column(estudiantes)"`
 	Calificacion      float64     `orm:"column(calificacion);null"`
 	UrlThumbnail      string      `orm:"column(url_thumbnail);null"`
